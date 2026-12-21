@@ -21,7 +21,9 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/9/99/Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Plaza_Mayor._Ayuntamiento_-_Valladolid.jpg",
       "author": "Fundación Joaquín Díaz",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    }
+    },
+    "context": "La Plaza Mayor se reconstruyó tras el incendio de 1561. El Ayuntamiento actual es de comienzos del siglo XX.",
+    "guide": "Elegid un símbolo de la fachada y explicad qué autoridad representa. ¿Qué ha cambiado desde el Antiguo Régimen en la forma de elegir a quienes gobiernan la ciudad?"
   },
   {
     "title": "San Benito",
@@ -45,7 +47,9 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Iglesia_de_San_Benito._Fachada_-_Valladolid_%283%29.jpg",
       "author": "Fundación Joaquín Díaz",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    }
+    },
+    "context": "En el siglo XIX, la desamortización cambió la propiedad de numerosos bienes de la Iglesia. Parte del conjunto de San Benito tuvo después usos militares y culturales.",
+    "guide": "¿Qué detalle de la foto permite reconocer el antiguo monasterio? Explicad cómo pudo cambiar la función de una parte del conjunto y conservarse esa huella religiosa."
   },
   {
     "title": "Mercado del Val",
@@ -69,7 +73,9 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/1/1a/Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Mercado_del_Val_-_Valladolid.jpg",
       "author": "Fundación Joaquín Díaz",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    }
+    },
+    "context": "A finales del siglo XIX, la arquitectura del hierro permitió construir grandes mercados cubiertos como el del Val.",
+    "guide": "Señalad una columna, una viga o una parte de la cubierta. ¿Qué ventaja ofrecía esa estructura para reunir a comerciantes y compradores en un mismo espacio? Comparadla con el mercado actual."
   },
   {
     "title": "Pasaje Gutiérrez",
@@ -97,7 +103,9 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/3/31/Valladolid_Pasaje_Gutierrez.jpg",
       "author": "Luis Fernández García",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/es/"
-    }
+    },
+    "context": "En 1886 abrió el Pasaje Gutiérrez. Las galerías comerciales de la época combinaban las tiendas con espacios de paseo y encuentro para la burguesía.",
+    "guide": "¿Qué detalle del escaparate, la cubierta o la decoración podía atraer a la clientela? Explicad qué os dice sobre la forma de comprar y de pasar el tiempo libre, entonces y hoy."
   },
   {
     "title": "Acera de Recoletos",
@@ -121,7 +129,9 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/5/54/Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Acera_de_Recoletos_-_Valladolid.jpg",
       "author": "Fundación Joaquín Díaz",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    }
+    },
+    "context": "A finales del siglo XIX, la expansión de Valladolid dio lugar a nuevas viviendas burguesas en el entorno de la Acera de Recoletos.",
+    "guide": "Elegid un detalle de la fachada. ¿Por qué podía expresar el prestigio de sus propietarios? Comparadlo con la postal y explicad qué se conserva o qué ha cambiado."
   },
   {
     "title": "Academia de Caballería",
@@ -145,7 +155,9 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Academia_de_Caballer%C3%ADa._Edificio_antiguo_-_Valladolid.jpg",
       "author": "Fundación Joaquín Díaz",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    }
+    },
+    "context": "El monumento a los Cazadores de Alcántara recuerda la campaña de 1921 en la guerra del Rif. La postal muestra la antigua Academia de Caballería.",
+    "guide": "¿A quién se recuerda y qué imagen del Ejército transmite el gesto, la figura o la inscripción que habéis fotografiado? Explicad qué aspecto de aquella guerra queda fuera de esa representación."
   },
   {
     "title": "Campo Grande",
@@ -169,7 +181,9 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/5/52/Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Campo_Grande._Puertas_del_Paseo_del_Pr%C3%ADncipe_-_Valladolid.jpg",
       "author": "Fundación Joaquín Díaz",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    }
+    },
+    "context": "En el siglo XIX, el Campo Grande se consolidó como jardín público. El diseño de parques urbanos respondía al interés por la salud y el ocio al aire libre.",
+    "guide": "¿Qué actividad favorecía el elemento que habéis elegido? Comparad su uso en el siglo XIX con el que observáis hoy y explicad quién podía disponer de tiempo para disfrutarlo."
   },
   {
     "title": "Estación de Campo Grande",
@@ -203,6 +217,8 @@ const STOPS = [
       "src": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Fundaci%C3%B3n_Joaqu%C3%ADn_D%C3%ADaz_-_Estaci%C3%B3n_del_Norte_-_Valladolid_%283%29.jpg",
       "author": "Fundación Joaquín Díaz",
       "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/"
-    }
+    },
+    "context": "El primer tren llegó a Valladolid en 1860. El edificio de viajeros que veis hoy se terminó en 1895. La postal también muestra los talleres ferroviarios.",
+    "guide": "Partid de un detalle de la fachada y relacionadlo con la función de la estación. ¿Cómo pudo la llegada del tren cambiar el trabajo en la ciudad o el crecimiento de los barrios cercanos a las vías?"
   }
 ];

@@ -1,4 +1,4 @@
-const VERSION='paseo-historico-core-5.1.0',PHOTOS='valladolid-fotos-v4';
+const VERSION='paseo-historico-core-5.2.0',PHOTOS='valladolid-fotos-v4';
 const resources=['./','./index.html','./styles.css','./config.js','./datos.js','./app.js'].map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(VERSION);

@@ -111,3 +111,15 @@ nav .ico{width:21px;height:21px}
 #localPreview{display:block;width:100%;max-height:465px;object-fit:contain;background:#f4f1e7;border-radius:8px;margin-top:12px}
 #otherPlace{margin-bottom:14px}
 #placeMsg:empty,#photoMsg:empty{display:none}
+
+.slideIntro{border-left:5px solid var(--green)}
+.slides{gap:18px}
+.slides .slideCard{display:flex;flex-direction:column;margin:0}
+.slideCard h3{font-size:clamp(1.4rem,2.1vw,1.7rem);margin-bottom:10px}
+.frameInfo{color:#354d49;line-height:1.55}
+.explain{background:#e8f0ea;border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:14px 16px;margin:16px 0 18px}
+.explain b{color:var(--deep);display:block;margin-bottom:5px}
+.draft{margin-top:auto}.draft textarea{min-height:120px}.draft small,#slideCount{color:var(--sub);font-variant-numeric:tabular-nums}
+.draft .between{gap:4px 8px}.draft .miniLink{font-size:.875rem}
+#slideCount{font-size:.93rem;margin-bottom:10px}
+@media(max-width:500px){.slides{gap:14px}.draft .between{justify-content:space-between}.draft .miniLink{font-size:.83rem}}

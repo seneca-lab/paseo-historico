@@ -17,7 +17,7 @@ Paseo de Historia para 4.º de ESO. Ocho misiones desde la Plaza Mayor hasta la 
 - **Inicio**. La presentación de grupo se entrega en Classroom. La portada lleva el título, los nombres y el curso. Las ocho diapositivas siguientes llevan una foto original por parada y dos o tres frases de explicación.
 - **Recorrido**. Al tocar una parada se abre su misión. Los dos tramos de Google Maps se encuentran en la Acera de Recoletos. Desde cada misión se puede consultar el camino hasta la siguiente.
 - **Selfie**. Cada media hora se pide una fotografía con un lugar reconocible. Comprobad la parada propuesta. Si estáis entre dos paradas, indicad la calle. El lugar lo declara el usuario. La aplicación no usa GPS.
-- **Guion**. Se pueden copiar o descargar los pies de foto. El cuaderno de texto contiene también las respuestas. Para cambiar de dispositivo guardad una copia JSON y recuperadla en el otro navegador. Esta versión admite las notas de la versión 4 y omite sus campos de identificación.
+- **Guion**. Cada diapositiva incluye una explicación histórica y una pauta de redacción. Los pies de foto se pueden editar tanto en la misión como en el guion. La descarga contiene las pautas y los textos propios. Al copiar se obtienen los títulos y los pies de foto. El cuaderno de texto contiene también las respuestas. Para cambiar de dispositivo guardad una copia JSON y recuperadla en el otro navegador. Esta versión admite las notas de la versión 4 y omite sus campos de identificación.
 
 ## Datos y conexión
 

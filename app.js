@@ -171,7 +171,7 @@ function mission(i){
  <h2>Vuestra fotografía</h2><p>${esc(s.photo)}</p>
  <p class="small">Guardadla en la galería del móvil como «Misión ${i+1}». Esta web solo recoge el texto en vuestro navegador.</p>
  <label class="space" for="caption">Pie de foto · 2 o 3 frases</label>
- <p class="small" id="help">¿Qué se ve? ¿Con qué hecho o proceso histórico se relaciona? ¿Qué cambio o continuidad muestra?</p>
+ <p class="small" id="help">${esc(s.guide)}</p>
  <textarea data-answer="photo" id="caption" rows="4" maxlength="400" aria-describedby="help" placeholder="En nuestra foto se ve… Lo relacionamos con… porque…">${esc(a.photo)}</textarea>
  <span class="small" id="chars">${note(i).length} / 400</span>
  <label class="tick"><input id="complete" type="checkbox" ${state.done[i]?'checked':''}>Tenemos la foto y hemos redactado su explicación.</label></section>
@@ -179,15 +179,33 @@ function mission(i){
  ${i<N-1?`<a class="miniLink space" href="${esc(route(i,i+1))}" target="_blank" rel="noopener noreferrer">${icon('ruta')} Cómo llegar a ${esc(STOPS[i+1].title)} ↗</a>`:''}</div></div>`;
 }
 function backup(){return '<div class="actions"><button class="btn outline" data-download="notes">Descargar cuaderno</button><button class="btn outline" data-download="backup">Guardar copia</button><button class="btn outline" id="openfile">Recuperar copia</button><input id="import" type="file" accept=".json,application/json" hidden></div>'}
+const written=()=>STOPS.filter((s,i)=>note(i).trim()).length;
+const summaryCaptions=()=>count()+'/8 misiones marcadas · '+written()+'/8 pies de foto';
+function slideCard(s,i){
+ const title='pie-'+i;
+ return `<section class="card slideCard" aria-labelledby="slide-${i}">
+ <span class="label">Diapositiva ${i+2} · Misión ${num(i)}</span>
+ <h3 id="slide-${i}">${esc(s.title)}</h3>
+ <p class="frameInfo">${esc(s.context)}</p>
+ <div class="explain"><b>¿Qué debéis explicar?</b><p id="guide-${i}">${esc(s.guide)}</p></div>
+ <div class="draft">
+ <label for="${title}">Vuestro pie de foto · 2 o 3 frases</label>
+ <textarea data-slide="${i}" id="${title}" rows="4" maxlength="400" aria-describedby="guide-${i}" placeholder="En nuestra foto se ve…">${esc(note(i))}</textarea>
+ <div class="between"><a class="miniLink" href="${stop(i)}">Ver foto de archivo y misión ${i+1} →</a><small id="len-${i}">${note(i).length} / 400</small></div>
+ </div></section>`;
+}
 function finalView(){
- const n=STOPS.filter((s,i)=>note(i).trim()).length;
  return `<span class="label">De las fotos a las diapositivas</span><h1>Guion de la presentación</h1>
- <p class="intro">Revisad los pies de foto que habéis escrito durante el paseo. Podéis copiarlos o descargarlos para montar la presentación en Google Presentaciones, Canva o PowerPoint.</p>
- <section class="card"><span class="label">Diapositiva 1 · Portada</span><h2>Valladolid en el tiempo</h2><p>Añadid los nombres de los integrantes y el curso directamente en la portada.</p></section>
- <div class="between space"><h2>Diapositivas 2 a 9</h2><b>${count()}/8 misiones marcadas · ${n}/8 pies de foto</b></div>
- <div class="list space">${STOPS.map((s,i)=>`<section class="card" style="margin:0"><span class="label">Diapositiva ${i+2} · ${state.done[i]?'Realizada':'Por revisar'}</span><h3>${i+1}. ${esc(s.title)}</h3><p class="small">${esc(s.photo)}</p><p class="preview">${esc(note(i).trim()||'Falta la explicación.')}</p><a class="miniLink" href="${stop(i)}">Editar misión ${i+1} →</a></section>`).join('')}</div>
- <section class="card space"><h2>Antes de entregar</h2><p>Comprobad que tenéis las ocho fotos en la galería. Copiad cada pie debajo de su imagen y subid la presentación a la tarea de Classroom. La guía no envía nada automáticamente.</p>
- <div class="actions"><button class="btn" data-download="script">Descargar guion ${icon('down')}</button><button class="btn outline" id="copy">Copiar guion</button></div><p class="small space">El guion contiene los textos, sin fotografías. Las respuestas de investigación quedan en el cuaderno.</p>
+ <p class="intro">Preparad una presentación de grupo de <b>9 diapositivas</b>. Después de la portada, dedicad una diapositiva a cada parada con su título, una foto propia y una explicación breve.</p>
+ <section class="card slideIntro"><span class="label">Diapositiva 1 · Portada</span><h2>Valladolid en el tiempo</h2><p>Añadid los nombres de los integrantes y el curso.</p></section>
+ <div class="between space"><h2>Diapositivas 2 a 9</h2><b id="slideCount">${summaryCaptions()}</b></div>
+ <p class="intro">En dos o tres frases, describid el detalle que habéis fotografiado, relacionadlo con su época y explicad un cambio o una continuidad. Usad las preguntas como guía y redactad con vuestras palabras.</p>
+ <p class="small">Podéis escribir aquí o en la misión. Los dos apartados comparten el mismo texto en este navegador. Los selfies quedan fuera de la presentación.</p>
+ <div class="list space slides">${STOPS.map(slideCard).join('')}</div>
+ <section class="card space"><h2>Antes de entregar</h2>
+ <p>Colocad cada explicación debajo de su foto. Comprobad que las ocho imágenes son vuestras y que el texto explica algo que se aprecia en ellas. Subid la presentación a Classroom.</p>
+ <div class="actions"><button class="btn" data-download="script">Descargar guion ${icon('down')}</button><button class="btn outline" id="copy">Copiar pies de foto</button></div>
+ <p class="small space">La descarga incluye el contexto, las preguntas y vuestros textos. Al copiar, solo se incluyen los títulos y los pies de foto. Añadid las imágenes desde la galería del móvil.</p>
  <div id="fallback" hidden><label>Seleccionad el texto y copiadlo<textarea readonly rows="8"></textarea></label></div></section>
  <details><summary>Guardar, recuperar o borrar el cuaderno</summary><div><p>El cuaderno de texto incluye las respuestas y los pies de foto. Para cambiar de dispositivo, guardad una copia y recuperad el archivo JSON en el otro móvil.</p>
  ${backup()}<button id="reset" class="btn outline space">Borrar este cuaderno</button>
@@ -199,10 +217,13 @@ function script(full=false){
  STOPS.forEach((s,i)=>{
  lines.push('','DIAPOSITIVA '+(i+2)+' · MISIÓN '+(i+1)+' · '+s.title);
  if(full)[...s.questions,s.challenge].forEach((q,j)=>lines.push(q,state.answers[i]?.[j===2?'challenge':j]||'(Pendiente)'));
- lines.push('Foto propia · '+s.photo,'Pie de foto',note(i).trim()||'(Pendiente)');
+ lines.push('Foto propia · '+s.photo,'Contexto histórico',s.context,'¿Qué debéis explicar?',s.guide,'Vuestro pie de foto · 2 o 3 frases',note(i).trim()||'(Pendiente)');
  });
  lines.push('','La entrega es una presentación de 9 diapositivas con 8 fotografías propias. Insertad las imágenes y entregad la presentación en Classroom.');
  return lines.join('\n');
+}
+function captionsOnly(){
+ return ['Valladolid en el tiempo',...STOPS.map((s,i)=>s.title+'\n'+(note(i).trim()||'[Pie de foto pendiente]'))].join('\n\n');
 }
 function download(kind){
  const copy=kind==='backup',content=copy?JSON.stringify({guia:'valladolid-v5',state}):'\ufeff'+script(kind==='notes');
@@ -251,6 +272,17 @@ document.addEventListener('error',e=>{
 document.addEventListener('input',e=>{
  const el=e.target,i=state.current;
  if(el.id==='street'){clearPhoto();$('placeMsg').textContent='';return}
+ if(el.dataset.slide!==undefined){
+ const j=Number(el.dataset.slide);
+ if(!Number.isInteger(j)||!STOPS[j])return;
+ if(!state.answers[j])state.answers[j]={};
+ state.answers[j].photo=el.value;
+ if(!el.value.trim())state.done[j]=false;
+ $('len-'+j).textContent=el.value.length+' / 400';
+ $('slideCount').textContent=summaryCaptions();
+ $('fallback').hidden=true;
+ progress();save();return;
+ }
  if(el.dataset.answer){
  if(!state.answers[i])state.answers[i]={};state.answers[i][el.dataset.answer]=el.value;
  if(el.id==='caption'){
@@ -283,7 +315,7 @@ document.addEventListener('click',async e=>{
  if(b.id==='cancel')$('confirm').hidden=true;
  if(b.id==='erase'){state=blank();render();toast('Cuaderno borrado.')}
  if(b.id==='copy'){
- try{await navigator.clipboard.writeText(script());toast('Guion copiado.')}catch{if($('fallback')){$('fallback').hidden=false;const t=$('fallback').querySelector('textarea');t.value=script();t.select()}}
+ try{await navigator.clipboard.writeText(captionsOnly());toast('Títulos y pies de foto copiados.')}catch{if($('fallback')){$('fallback').hidden=false;const t=$('fallback').querySelector('textarea');t.value=captionsOnly();t.select()}}
  }
  if(b.id==='prepare')await prepare();
 });
